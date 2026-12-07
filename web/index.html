@@ -1,40 +1,189 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Montréal outdoor rink history and temperatures | Rink Weather · CoolCode
+    </title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./common.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="https://coolcode.ca/"
+        ><img src="./mark.svg" width="34" height="34" alt="" />CoolCode.ca</a
+      >
+      <nav>
+        <a href="#sources">Sources &amp; method</a
+        ><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="kicker">
+          Montréal &nbsp; / &nbsp; Outdoor skating archive
+        </div>
+        <h1>{{TITLE}}</h1>
+        <p>{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
+      <p id="loading" role="status">Opening the local records…</p>
+      <noscript
+        >Enable JavaScript to explore the data or follow the source links
+        below.</noscript
+      >
+      <div id="work" hidden>
+        <p class="note">
+          <strong id="edition"></strong> Looking to skate today? Check the
+          <a href="https://montreal.ca/conditions-des-patinoires-exterieures"
+            >city’s current conditions</a
+          >. Historical reports cannot establish whether ice is safe.
+        </p>
+        <div class="panel">
+          <div class="controls">
+            <label class="wide"
+              >Find a rink or borough<input
+                type="search"
+                id="q"
+                placeholder="Try La Fontaine or Verdun"
+                autocomplete="off" /></label
+            ><label>Winter<select id="winter"></select></label
+            ><button id="reset">Reset</button>
+          </div>
+          <div class="row gap" id="examples">Try</div>
+          <div class="controls gap">
+            <label class="wide"
+              ><span id="count">First rink</span
+              ><select id="first"></select></label
+            ><label class="wide"
+              >Compare with<select id="second"></select
+            ></label>
+          </div>
+          <p class="compact" id="scope" role="status"></p>
+        </div>
+        <section id="season" class="gap">
+          <h2 id="title"></h2>
+          <p>
+            Each square represents one calendar day. An open day has at least
+            one open report. Mixed days count once. A blank report and a day
+            without a report are separate.
+          </p>
+          <div id="key" class="row"></div>
+          <div id="cards" class="duo gap"></div>
+          <div class="band gap" id="reader">
+            <h3 id="date"></h3>
+            <p id="conditions"></p>
+            <p id="air"></p>
+            <label
+              >Move over a calendar, tap a date or slide through the
+              winter<input id="day" type="range" min="0" step="1"
+            /></label>
+          </div>
+        </section>
+        <section class="panel gap" id="lab">
+          <div class="kicker">Weather experiment</div>
+          <h2>Does warmer air always mean a closed rink?</h2>
+          <p>
+            Move the temperature line. For each rink, compare the share of days
+            with an open report on either side of the line. Try a refrigerated
+            rink alongside a neighbourhood rink.
+          </p>
+          <label
+            >Daytime high at Montréal-Trudeau <strong id="degrees"></strong
+            ><input id="threshold" type="range" min="-20" max="15" value="0"
+          /></label>
+          <div id="rates" class="duo"></div>
+          <p id="lesson" class="note"></p>
+          <p class="compact">
+            Only dates with a measured high and an explicit rink status enter
+            the fractions. Small groups can swing sharply. Snow, maintenance,
+            refrigeration, reporting practices and earlier weather can all
+            matter. Airport air temperature is a regional comparison. It cannot
+            tell us the ice temperature.
+          </p>
+        </section>
+        <section class="panel gap">
+          <h2>How did the winters compare?</h2>
+          <p>
+            Each bar counts dates with an open report, on a scale of 0 to 182
+            days. The smaller text gives the number of dates with any explicit
+            open or closed status. Select a year to inspect the calendar.
+          </p>
+          <div id="years"></div>
+          <button class="gap" id="csv">
+            Download selected winter and temperatures (CSV)
+          </button>
+        </section>
+        <div class="actions">
+          <button id="share">Copy view link</button
+          ><button id="print">Print</button
+          ><span id="shared" role="status"></span>
+        </div>
+      </div>
+      <!-- common-use-links -->
+      <section id="sources">
+        <h2>Sources and method</h2>
+        <p>
+          <a
+            href="https://www.donneesquebec.ca/recherche/dataset/vmtl-patinoires-historique"
+            >Ville de Montréal, Patinoires – historique des conditions</a
+          >, adapted under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          We keep skating labels in the city CSV and group the exact rink name
+          and borough. A rename can split a series. The city expanded reporting
+          from 2011–12. A missing winter can reflect coverage. Use the
+          <a href="https://montreal.ca/conditions-des-patinoires-exterieures"
+            >current city service</a
+          >
+          for recent conditions. Its presentation differs from the historical
+          export.
+        </p>
+        <p id="audit"></p>
+        <p>
+          Winters span November through April. We use the date as printed in
+          DATE_TRS. OUVERT values 1 and 0 mean open and closed. Both on one date
+          means mixed. A blank alone gives an unknown status. A blank alongside
+          a known status leaves the known status in place and is marked in the
+          day details. No status carries forward. The longest run counts
+          consecutive dates with an open report, including mixed dates. First
+          and last dates describe the available reports.
+        </p>
+        <p>
+          Daily minimum, mean and maximum air temperatures come from
+          <a href="https://api.weather.gc.ca/collections/climate-daily?f=html"
+            >Environment and Climate Change Canada, MSC GeoMet</a
+          >
+          under the
+          <a href="https://open.canada.ca/en/open-government-licence-canada"
+            >Open Government Licence – Canada</a
+          >. We match local calendar dates to the Montréal airport series, using
+          station 7025250 through February 13, 2013 and 7025251 from February
+          14. Missing temperatures stay blank.
+          <a href="./data/status.json"
+            >Download manifest, original queries and checksums</a
+          >.
+        </p>
+        <p>
+          CoolCode counts aggregate visits. Searches and calculations run in
+          this browser. Following a source link opens that publisher’s site.
+        </p>
+        <nav class="row gap" aria-label="Related tools">
+          <a href="/recreationatlas/">Recreation Atlas</a
+          ><a href="/weatherarchive/">Weather Archive</a
+          ><a href="/weatherwindow/">Weather Window</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a
+      ><a href="{{SOURCE_URL}}/tree/main/web/data">Download data</a>
+    </footer>
+  </body>
 </html>

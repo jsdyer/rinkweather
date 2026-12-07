@@ -1,0 +1,10 @@
+{
+  "examples": ["Toussaint-Louverture", "Esplanade Tranquille", "La Fontaine", "Jarry", "Lac aux Castors"],
+  "first": "Patinoire avec bandes, Toussaint-Louverture (PSE)",
+  "second": "Patinoire réfrigérée, Esplanade Tranquille (PP)",
+  "winter": 2024,
+  "stations": [
+    ["7025250", "2001-10-01", "2013-02-13"],
+    ["7025251", "2013-02-14", null]
+  ]
+}

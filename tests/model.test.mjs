@@ -1,21 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
+import { stats, split, dates, norm } from '../web/model.mjs';
+test('calendar, names and gaps', () => {
+  assert.equal(dates('2023').length, 182);
+  assert.equal(dates('2024').length, 181);
+  assert.equal(norm('Été–Jarry'), 'ete jarry');
+  assert.deepEqual(stats('.OmUO.c'), {
+    days: 3,
+    known: 4,
+    mixed: 1,
+    first: 1,
+    last: 4,
+    longest: 2,
+    blank: 1,
   });
+  assert.equal(stats('...').first, null);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('count paired dates once and keep equality in lower bin', () => {
+  assert.deepEqual(
+    split(
+      'oMCU.O',
+      [-1, 0, 1, 1, 2, null].map((t) => [0, 0, t]),
+      0,
+    ),
+    [
+      { yes: 2, n: 2 },
+      { yes: 0, n: 1 },
+    ],
+  );
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

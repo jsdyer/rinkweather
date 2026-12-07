@@ -1,0 +1,16 @@
+{
+  "first": "2001-12-21",
+  "last": "2025-12-14",
+  "outside": 236,
+  "other": 81099,
+  "reports": 273848,
+  "count": 239,
+  "source": "https://donnees.montreal.ca/dataset/225ac315-49fe-476f-95bd-a1ce1648a98c/resource/f1381e6d-07c2-4731-ae21-30f099403294/download/l29-patinoire.csv",
+  "sha256": "d558a7aa979f5c11b609abe2c66bf21d9ee80207b79d4a48839a35d4f09a47bf",
+  "weather": [
+    "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=7025250&datetime=2001-10-01/2013-02-13&limit=5000&f=json",
+    "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=7025251&datetime=2013-02-14/2026-04-30&limit=6000&f=json"
+  ],
+  "file": "calendar-506205321db0e7b0.json.gz",
+  "checked_at": "2026-12-07T14:38:44+00:00"
+}

@@ -1,16 +1,29 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "rinkweather",
+  "title": "Rink Weather",
+  "description": "Explore Montréal outdoor skating records, one day at a time. Compare rinks and winters, then see how reported openings lined up with the weather.",
+  "category": "places",
+  "tags": [
+    "Montréal",
+    "Quebec",
+    "outdoor",
+    "skating",
+    "hockey",
+    "patinoires",
+    "rinks",
+    "winter",
+    "weather",
+    "climate",
+    "history"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/rinkweather/",
+  "source": "https://github.com/jsdyer/rinkweather",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau.",
+    "cadence": "Monthly"
   }
 }
