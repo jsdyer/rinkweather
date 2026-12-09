@@ -12,5 +12,5 @@
     "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=7025251&datetime=2013-02-14/2026-04-30&limit=6000&f=json"
   ],
   "file": "calendar-506205321db0e7b0.json.gz",
-  "checked_at": "2026-12-07T14:56:57+00:00"
+  "checked_at": "2026-12-09T14:32:50+00:00"
 }
