@@ -76,9 +76,25 @@
             without a report are separate.
           </p>
           <div id="key" class="row"></div>
+          <button type="button" id="go-reader">Find days by rink status ↓</button>
           <div id="cards" class="duo gap"></div>
           <div class="band gap" id="reader">
-            <h3 id="date"></h3>
+            <div class="playback">
+              <h3 id="date" aria-live="polite"></h3>
+              <label>Find days
+                <select id="match">
+                  <option value="open">First rink reported open</option>
+                  <option value="both">Both reported open</option>
+                  <option value="split">One open, one closed</option>
+                </select>
+              </label>
+              <div class="step">
+                <button type="button" id="prior">← Previous</button>
+                <button type="button" id="next">Next →</button>
+              </div>
+            </div>
+            <p id="rink-matches" role="status"></p>
+            <button id="other-winter" hidden type="button"></button>
             <p id="conditions"></p>
             <p id="air"></p>
             <label

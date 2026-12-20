@@ -12,7 +12,7 @@ import {
   num,
   meter,
 } from './common.mjs';
-import { labels, norm, title, season, dates, stats, split } from './model.mjs';
+import { labels, norm, title, season, dates, stats, split, matchingDays } from './model.mjs';
 const temp = (v) => (Number.isFinite(v) ? v + ' °C' : '—'),
   months = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
 const label = (c) =>
@@ -71,7 +71,49 @@ async function main() {
     '.';
   for (const [k, v] of Object.entries(labels))
     $('key').append(box('span', 'legend', el('i', null, css(k)), v));
-  let y, ds, picks, series;
+  let y, ds, picks, series, hits = [];
+  function syncHits() {
+    const single = picks.length < 2;
+    for (const opt of $('match').options) opt.disabled = single && opt.value !== 'open';
+    if (single) $('match').value = 'open';
+    hits = matchingDays(series, $('match').value);
+    for (const id of ['prior', 'next']) $(id).disabled = !hits.length;
+    const fallback = $('other-winter');
+    fallback.hidden = true;
+    if (!hits.length && picks.length) {
+      const other = years.find(year => year !== y &&
+        matchingDays(picks.map(r => r.years[year] || ''), $('match').value).length);
+      if (other) {
+        fallback.hidden = false;
+        fallback.textContent = 'Show matches in ' + season(other) + (partial(other) ? ' · partial' : '');
+        fallback.onclick = () => {
+          $('winter').value = other;
+          draw();
+          if (hits.length) inspect(hits[0]);
+          $('match').focus({preventScroll:true});
+        };
+      }
+    }
+    $('rink-matches').textContent = (hits.length ? hits.length + (hits.length === 1 ? ' match' : ' matches') : 'No matches') +
+      ' this winter. Mixed counts as open. Missing reports are excluded.';
+  }
+  function step(direction) {
+    if (!hits.length) return;
+    const i = Number($('day').value);
+    const at = direction > 0 ? hits.find(d => d > i) ?? hits[0]
+      : hits.findLast(d => d < i) ?? hits.at(-1);
+    inspect(at);
+  }
+  $('prior').onclick = () => step(-1);
+  $('next').onclick = () => step(1);
+  $('go-reader').onclick = () => {
+    $('match').focus({preventScroll:true});
+    $('reader').scrollIntoView({block:'center'});
+  };
+  $('match').onchange = () => {
+    syncHits();
+    if (hits.length) inspect(hits[0]);
+  };
   function inspect(i) {
     $('day').value = i;
     $('day').setAttribute('aria-valuetext', ds[i]);
@@ -228,6 +270,8 @@ async function main() {
         : 'No matching rink. Try another park or borough.');
     for (const id of ['reader', 'lab', 'csv']) $(id).hidden = !picks.length;
     $('cards').replaceChildren(...picks.map((r, i) => card(r, series[i])));
+    $('go-reader').hidden = !picks.length;
+    syncHits();
     $('day').max = ds.length - 1;
     const start = series.length ? stats(series[0]).first : null;
     inspect(ds.includes(wanted) ? ds.indexOf(wanted) : (start ?? 75));
@@ -289,6 +333,7 @@ async function main() {
   $('threshold').oninput = experiment;
   $('day').oninput = () => inspect(+$('day').value);
   $('reset').onclick = () => {
+    $('match').value = 'open';
     $('q').value = '';
     $('winter').value = cfg.winter;
     $('second').value = named(cfg.second);

@@ -33,3 +33,5 @@ Commit the reviewed inputs, source, tests, tool.json and this guide. Push main w
 ## Privacy
 
 The browser downloads the same records for every search. The shared counter receives aggregate tool events. Following a link opens its destination. Review the selections in any link you choose to share.
+
+The day reader can step between open reports for the first rink. With two distinct rinks it can also find dates when both reported open, or one reported open and the other closed. Mixed counts as open, consistent with the season totals. Blank and absent reports never count as closed. Previous and Next wrap within the selected winter. The share link includes the selected date. Use the daily calendar or slider to inspect any date, including one without an observation.

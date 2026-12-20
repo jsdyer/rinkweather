@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { stats, split, dates, norm } from '../web/model.mjs';
+import { stats, split, dates, norm, matchingDays } from '../web/model.mjs';
 test('calendar, names and gaps', () => {
   assert.equal(dates('2023').length, 182);
   assert.equal(dates('2024').length, 181);
@@ -28,4 +28,12 @@ test('count paired dates once and keep equality in lower bin', () => {
       { yes: 0, n: 1 },
     ],
   );
+});
+
+test('rink comparison counts mixed as open and excludes unknown days', () => {
+  const series = ['OoMCU.o', 'Cm.mOOu'];
+  assert.deepEqual(matchingDays(series, 'open'), [0, 1, 2, 6]);
+  assert.deepEqual(matchingDays(series, 'both'), [1]);
+  assert.deepEqual(matchingDays(series, 'split'), [0, 3]);
+  assert.deepEqual(matchingDays(series.slice(0, 1), 'split'), []);
 });

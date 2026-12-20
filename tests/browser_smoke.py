@@ -19,6 +19,17 @@ def exercise(page):
     assert "2025-01-26" in page.inner_text(".daily")
     page.locator("#day").press("ArrowRight")
     assert "2025-01-27" in page.inner_text("#date")
+    page.click("#go-reader")
+    page.select_option("#match", "split")
+    assert "No matches" in page.inner_text("#rink-matches")
+    page.click("#other-winter")
+    assert page.input_value("#winter") == "2021"
+    first_day = page.inner_text("#date")
+    assert "Closed" in page.inner_text("#conditions")
+    page.click("#next")
+    assert page.inner_text("#date") != first_day
+    page.click("#prior")
+    assert page.inner_text("#date") == first_day
     page.fill("#q", "zznomatch")
     assert not page.locator("#cards article").count()
     page.fill("#q", "la fontaine")

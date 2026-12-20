@@ -57,3 +57,17 @@ export function split(series, weather, threshold) {
   });
   return bins;
 }
+
+// The archive counts mixed reports as an open report. Missing or blank
+// statuses must never count as a closure when comparing two rinks.
+export function matchingDays(series, mode) {
+  if (!series.length) return [];
+  const indices = [];
+  [...series[0].toUpperCase()].forEach((a, i) => {
+    const b = series[1]?.[i]?.toUpperCase();
+    if (mode === 'open' && open(a)) indices.push(i);
+    if (mode === 'both' && b && open(a) && open(b)) indices.push(i);
+    if (mode === 'split' && b && ((a === 'C' && open(b)) || (b === 'C' && open(a)))) indices.push(i);
+  });
+  return indices;
+}
