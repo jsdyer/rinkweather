@@ -1,4 +1,6 @@
 from functools import partial
+from os import environ
+from urllib.parse import parse_qs, urlsplit
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import threading
@@ -46,13 +48,34 @@ def exercise(page):
     )
 
 
+def check_guides(page, width):
+    links = page.locator(".skate-links a").evaluate_all("els => els.map(el => el.href)")
+    assert len(links) == 4
+    for url in links:
+        page.goto(url)
+        assert page.locator("article table").count()
+        if page.locator("summary").count():
+            page.locator("summary").first.press("Enter")
+            assert page.locator("details[open] li").count() == 10
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        slug = url.strip("/").split("/")[-1]
+        page.screenshot(path=root / f"browser-checks/{slug}-{width}.png")
+        link = page.locator("article a").first
+        args = parse_qs(urlsplit(link.get_attribute("href")).fragment, keep_blank_values=True)
+        link.click()
+        page.wait_for_selector("#work", timeout=60000)
+        for key in ["first", "second", "winter", "threshold"]:
+            assert page.input_value("#" + key) == args[key][0]
+        assert page.inner_text("#date") == args["date"][0]
+
+
 def main():
     with ThreadingHTTPServer(
         ("127.0.0.1", 0), partial(Quiet, directory=root / "dist")
     ) as server, sync_playwright() as p:
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        browser = p.chromium.launch()
-        for width in [1280, 360]:
+        browser = p.chromium.launch(executable_path=environ.get("CHROMIUM_PATH"))
+        for width in [360, 1280]:
             page = browser.new_page(viewport={"width": width, "height": 900})
             errors = []
             foreign = []
@@ -67,10 +90,11 @@ def main():
 
             page.route("**/*", route)
             page.goto(f"http://127.0.0.1:{server.server_port}/")
-            page.wait_for_selector("#work", timeout=10000)
+            page.wait_for_selector("#work", timeout=60000)
             assert page.locator("#sources a").count() > 0
             page.screenshot(path=root / f"browser-checks/{width}.png", full_page=True)
             exercise(page)
+            check_guides(page, width)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors and not foreign, (errors, foreign)
             page.close()

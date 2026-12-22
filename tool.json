@@ -25,5 +25,23 @@
     "mode": "snapshot",
     "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau.",
     "cadence": "Monthly"
-  }
+  },
+  "use_cases": [
+    {
+      "path": "skating/parc-la-fontaine-pond/",
+      "title": "Parc La Fontaine · Pond and hockey rink opening dates"
+    },
+    {
+      "path": "skating/beaver-lake-holidays/",
+      "title": "Beaver Lake · Christmas and New Year’s skating reports"
+    },
+    {
+      "path": "skating/esplanade-tranquille/",
+      "title": "Esplanade Tranquille · Outdoor skating above freezing"
+    },
+    {
+      "path": "skating/parc-jarry-weekends/",
+      "title": "Parc Jarry · Weekend hockey rink reports"
+    }
+  ]
 }

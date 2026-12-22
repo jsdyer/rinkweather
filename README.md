@@ -3,8 +3,17 @@
 Explore Montréal outdoor skating records, one day at a time. Compare rinks and winters, then see how reported openings lined up with the weather.
 
 <!-- coolcode:guide -->
-Choose two Montréal rinks and a winter. Move across the daily squares to compare reports, or drag the temperature cutoff to see how often each rink reported opening on warmer days.
+Choose two Montréal rinks and a winter. Move across the daily squares to compare reports, or drag the temperature cutoff to see how often each rink reported opening on warmer days. In the Parc La Fontaine guide, open December 27, 2024 to see the large hockey rink’s open report alongside a blank pond entry. The pond’s first open report that winter came 17 days later.
 <!-- /coolcode:guide -->
+
+## Montréal skating guides
+
+The four static studies link directly to the matching date, rink selection and winter in Rink Weather. Use Montréal’s [current conditions](https://montreal.ca/en/outdoor-skating-rinks-conditions) for a visit.
+
+- [Parc La Fontaine](https://coolcode.ca/rinkweather/skating/parc-la-fontaine-pond/) compares the pond and the large hockey rink, counting blank entries separately from closures.
+- [Beaver Lake](https://coolcode.ca/rinkweather/skating/beaver-lake-holidays/) shows every date from December 24 to January 2 at the refrigerated rink, including dates with no report.
+- [Esplanade Tranquille](https://coolcode.ca/rinkweather/skating/esplanade-tranquille/) matches airport highs above 0 °C to rink status. The weather and rink reports share a date, not necessarily an hour.
+- [Parc Jarry](https://coolcode.ca/rinkweather/skating/parc-jarry-weekends/) compares north and south on weekends. A full weekend requires an open report for both rinks on both dates.
 
 ## Sources and interpretation
 
@@ -14,11 +23,15 @@ We filter French facility names for skating, excluding other winter activities. 
 
 ## Expand or customize
 
+The offline build uses the same manifest and calendar for the guides and the interactive tool. The guides cover the five winters from 2020–21 to 2024–25, except Esplanade Tranquille, where we start in 2022–23 after the first winter with just one open report. These are dated comparisons. The monthly refresh can update records and the check date within the window. The partial 2025–26 season stays in the day reader.
+
+For another comparison, edit `GUIDES` and the analysis function in `scripts/skating.py`. Use the exact archive IDs for the rink labels, add the same path and a short title under `use_cases` in `tool.json`, then add checks to `tests/test_skating.py`. For a different window, review `YEARS`, the dates in each study, the source coverage and the expected results together. The builder rejects inconsistent routes and incomplete series. Test every link and include any new paths in the hub catalogue’s `use_cases` so they appear in the generated sitemap.
+
 Edit web/data/settings.json for exact starting labels, example searches and starting November year. Adjust stations and their non-overlapping dates there. Review any new city format, label rules and station boundaries in scripts/refresh.py. Run `python3 scripts/refresh.py` or pass `--folder DIR` with rink.csv and the two matching station ID JSON responses. Check the date range and counts against the previous manifest. The monthly workflow validates the source shape and saves a new edition, with older exports in Git history. If a query grows beyond its row limit the importer stops for review. Keep the manifest and compressed file together.
 
 ## Build, test and publish
 
-Use Python 3.12 and Node 24. The ordinary build requires no network. Install browser test support once with `python3 -m pip install -r tests/browser-requirements.txt` and `python3 -m playwright install chromium`.
+Use Python 3.12 and Node 24. The ordinary build requires no network. Install browser test support once with `python3 -m pip install -r tests/browser-requirements.txt` and `python3 -m playwright install chromium`. Set `CHROMIUM_PATH` for a compatible local binary instead.
 
 ```sh
 node --test tests/*.test.mjs

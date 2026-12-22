@@ -535,3 +535,22 @@ header{padding-block:.65rem}
 @media print{.intro,.intro .kicker,.intro h1,#reader,#rink-matches,.playback h3{color:#000;background:none;padding:0}.step,#go-reader,.playback label{display:none}}
 #other-winter{margin-bottom:1rem}
 .intro [data-coolcode-commitments],.intro small,.intro small a{color:#d3f4ff}
+
+/* The same named places link the calendar and the dated studies. */
+.skate-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%, 18rem),1fr));
+  list-style: none;
+  gap: .65rem;
+  padding: 0;
+}
+.skate-links a {
+  display: block;
+  height: 100%;
+  background: white;
+  padding: .75rem 1rem;
+  border-radius: .6rem;
+  border-top: .25rem solid var(--accent);
+  font-weight: 650;
+}
+.skate-links a:hover { background: #f4fffd; }
