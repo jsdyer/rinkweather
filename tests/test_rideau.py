@@ -1,10 +1,11 @@
 from datetime import datetime, timezone
 import json
+from shutil import copyfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.rideau import append_snapshot, read_archive, snapshot, LAYER, QUERY
+from scripts.rideau import append_snapshot, read_archive, snapshot, build_rideau, LAYER, QUERY
 
 
 class Rideau(unittest.TestCase):
@@ -21,6 +22,20 @@ class Rideau(unittest.TestCase):
                                   1, "A", "B", "0.42", "Walking Only (Skateway closed)"])
         archive = read_archive(Path(__file__).resolve().parents[1] / "web/data/rideau.csv")
         self.assertEqual(len(archive[min(archive)]), 14)
+
+    def test_freshness_tracks_the_last_retrieval_not_build_time(self):
+        with TemporaryDirectory() as folder:
+            stage = Path(folder)
+            (stage / "data").mkdir()
+            (stage / "index.html").write_text("<!-- rideau-snapshots -->")
+            archive = stage / "data/rideau.csv"
+            copyfile(Path(__file__).resolve().parents[1] / "web/data/rideau.csv", archive)
+            groups = read_archive(archive)
+            latest = max(groups)
+            build_rideau(stage)
+            status = json.loads((stage / "data/rideau-status.json").read_text())
+            self.assertEqual(status, {"retrieved_utc": latest, "layer_data_edited_utc": groups[latest][0][0],
+                                      "sections": 14})
 
     def test_bad_source_preserves_archive(self):
         def get(url):

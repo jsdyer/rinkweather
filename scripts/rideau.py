@@ -87,6 +87,14 @@ def append_snapshot(folder, get):
 
 def build_rideau(stage):
     archive = read_archive(stage / "data/rideau.csv")
+    latest = max(archive)
+    status_data = {
+        "retrieved_utc": latest,
+        "layer_data_edited_utc": archive[latest][0][0],
+        "sections": len(archive[latest]),
+    }
+    (stage / "data/rideau-status.json").write_text(
+        json.dumps(status_data, indent=2) + "\n", encoding="utf-8")
     blocks = []
     for retrieved, rows in sorted(archive.items(), reverse=True):
         checked = datetime.fromisoformat(retrieved).strftime("%Y-%m-%d %H:%M UTC")

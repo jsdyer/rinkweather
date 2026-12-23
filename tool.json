@@ -23,7 +23,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau.",
+    "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau. Separate NCC snapshots cover the Rideau Canal Skateway in Ottawa.",
     "cadence": "Monthly"
   },
   "use_cases": [
