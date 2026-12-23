@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from navigation import finish_navigation
 from skating import build_skating
+from rideau import build_rideau
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -131,6 +132,7 @@ def build(root=ROOT):
             (directory / "index.html").write_text(body, encoding="utf-8")
         if tool["id"] == "rinkweather":
             build_skating(stage, tool)
+            build_rideau(stage)
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

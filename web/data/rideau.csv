@@ -1,0 +1,15 @@
+retrieved_utc,layer_data_edited_utc,id,from,to,length_km,status
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,1,Rideau,Mackenzie King,0.2,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,2,Mackenzie King,Laurier,0.2,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,3,Laurier,Somerset,0.42,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,4,Somerset,Waverley,0.33,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,5,Waverley,Concord,0.25,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,6,Concord,Pretoria,0.65,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,7,Pretoria,Fifth,0.8,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,8,Patterson Creek,Patterson Creek,0.3,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,9,Fifth,Lansdowne,0.7,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,10,Lansdowne,Bank,0.45,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,11,Bank,Bronson,1.0,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,12,Bronson,Dow's Lake,0.2,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,13,Dow's Lake Loop,Dow's Lake Loop,1.7,Closed for the Season
+2026-12-23T04:42:45+00:00,2026-03-05T03:02:37.286+00:00,14,Dow's Lake,Library,0.6,Closed for the Season

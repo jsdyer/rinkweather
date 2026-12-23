@@ -178,6 +178,13 @@ def main():
         if f.name != name:
             f.unlink()
     print(info)
+    if not folder:
+        # Independent archive. An NCC outage must not block a valid city refresh.
+        from rideau import append_snapshot
+        try:
+            append_snapshot(OUT, get)
+        except (OSError, KeyError, TypeError, ValueError, OverflowError) as error:
+            print(f"::warning::Keeping previous Rideau archive ({type(error).__name__})")
 
 
 if __name__ == "__main__":

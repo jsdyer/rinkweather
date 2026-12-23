@@ -15,6 +15,12 @@ The four static studies link directly to the matching date, rink selection and w
 - [Esplanade Tranquille](https://coolcode.ca/rinkweather/skating/esplanade-tranquille/) matches airport highs above 0 °C to rink status. The weather and rink reports share a date, not necessarily an hour.
 - [Parc Jarry](https://coolcode.ca/rinkweather/skating/parc-jarry-weekends/) compares north and south on weekends. A full weekend requires an open report for both rinks on both dates.
 
+## Rideau Canal Skateway
+
+[Open the Ottawa snapshots](https://coolcode.ca/rinkweather/#rideau) or [download all section rows](https://coolcode.ca/rinkweather/data/rideau.csv). The independent [NCC ice condition layer](https://open.canada.ca/data/en/dataset/05586948-c5ac-4de9-b9ef-a31020b0dc43) is adapted under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). Retrieval time and the layer's data edit time are separate UTC columns. Neither is an observation time per section. Lengths are in kilometres. Labels may be stale. There is no interpolation between checks and no inference of thickness or safe ice. Use [the NCC](https://ncc-ccn.gc.ca/places/rideau-canal-skateway) for a visit.
+
+Online monthly refreshes append one snapshot alongside the Montréal archive. Offline folder imports skip Ottawa. Run `python3 scripts/rideau.py` to collect just the NCC records. Each capture must contain all 14 section IDs exactly once and a non-regressing source edit timestamp. If an NCC refresh fails, the prior archive remains available and the existing Montréal update can proceed.
+
 ## Sources and interpretation
 
 [Ville de Montréal, Patinoires](https://www.donneesquebec.ca/recherche/dataset/vmtl-patinoires-historique), adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [ECCC daily climate](https://api.weather.gc.ca/collections/climate-daily?f=html), [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). See web/data/status.json for source URLs, counts, retrieval date, city digest and the gzip JSON filename. The code licence applies to code. Keep source credits with exports.

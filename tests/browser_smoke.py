@@ -93,6 +93,15 @@ def main():
             page.wait_for_selector("#work", timeout=60000)
             assert page.locator("#sources a").count() > 0
             page.screenshot(path=root / f"browser-checks/{width}.png", full_page=True)
+            page.click('a[href="#rideau"]')
+            page.locator('#rideau summary').first.click()
+            details = page.locator('#rideau details').first
+            assert details.locator("tbody tr").count() == 14
+            assert "Layer last edited" in details.inner_text() and "Retrieved" in details.inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            with page.expect_download() as download:
+                page.click('#rideau a[download]')
+            assert download.value.suggested_filename == "rideau.csv"
             exercise(page)
             check_guides(page, width)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -554,3 +554,30 @@ header{padding-block:.65rem}
   font-weight: 650;
 }
 .skate-links a:hover { background: #f4fffd; }
+.canal-date {
+  border-block-start: 1px solid var(--line);
+  padding-block: 0.45rem;
+}
+.canal-date summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 0.7rem 0;
+  font-weight: 700;
+}
+.canal-date tbody tr:nth-child(even) {
+  background: var(--bg);
+}
+.canal-date td:nth-child(2) {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.canal-date th:first-child {
+  width: 45%;
+}
+.canal-date table {
+  overflow-wrap: anywhere;
+}
+.canal-date summary span {
+  font-size: 0.92rem;
+  font-weight: 400;
+}
