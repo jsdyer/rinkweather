@@ -3,6 +3,17 @@
   "first": "Patinoire avec bandes, Toussaint-Louverture (PSE)",
   "second": "Patinoire réfrigérée, Esplanade Tranquille (PP)",
   "winter": 2024,
+  "iceDays": {
+    "station": "7025251",
+    "firstWinter": 2013,
+    "lastWinter": 2024,
+    "minimum": 30,
+    "examples": [
+      {"id":"2015-02-21.2025-02-21","label":"Ten years"},
+      {"id":"2023-03-07.2023-03-10","label":"Three days"},
+      {"id":"2024-02-19.2024-02-20","label":"Next day"}
+    ]
+  },
   "stations": [
     ["7025250", "2001-10-01", "2013-02-13"],
     ["7025251", "2013-02-14", null]

@@ -1,3 +1,4 @@
+import { iceDays } from './ice-days.mjs';
 import {
   $,
   el,
@@ -374,5 +375,8 @@ async function main() {
     date: ds[+$('day').value],
     threshold: $('threshold').value,
   }));
+  if (cfg.iceDays) iceDays(all, weather, meta, cfg.iceDays);
+  if (new URLSearchParams(location.search).get('view') === 'calendar' && params.has('date'))
+    $('reader').scrollIntoView();
 }
 main().catch(fail);

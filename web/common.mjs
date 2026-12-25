@@ -49,6 +49,7 @@ export function ready(state) {
   $('print').onclick = () => window.print();
   $('share').onclick = async () => {
     const u = new URL(location.href);
+    for (const key of ['ice','rink','changes']) u.searchParams.delete(key);
     u.hash = new URLSearchParams(state()).toString();
     history.replaceState(null, '', u);
     try {

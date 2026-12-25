@@ -69,6 +69,46 @@ def check_guides(page, width):
         assert page.inner_text("#date") == args["date"][0]
 
 
+def check_ice(page, url, width):
+    page.goto(url)
+    if width < 780:
+        page.locator('#ice-invite').click()
+    page.wait_for_selector('#ice-answer:not(:empty)')
+    assert '108 of 148 open' in page.inner_text('#ice-score-a')
+    assert page.locator('#ice-select optgroup').first.locator('option').count() == 17
+    assert '148 of 148 open' in page.inner_text('#ice-score-b')
+    page.locator('#ice-change').press('Enter')
+    assert page.locator('#ice-grid-b span').count() == 40
+    assert '0 of 40 open' in page.inner_text('#ice-score-a')
+    page.locator('#ice-grid-b span').nth(2).click()
+    selected=page.input_value('#ice-rink')
+    assert page.locator('#ice-grid-a .id-selected').get_attribute('data-rink') == selected
+    share=page.locator('#ice-share').get_attribute('href')
+    page.goto(url+share)
+    page.wait_for_selector('#ice-answer:not(:empty)')
+    assert page.input_value('#ice-rink') == selected
+    assert page.locator('#ice-grid-a span').count() == 40
+    page.get_by_role('button', name='Three days', exact=True).click()
+    assert '27 of 34 open' in page.inner_text('#ice-score-a')
+    assert '5 of 34 open' in page.inner_text('#ice-score-b')
+    page.locator('#ice-next').click()
+    assert page.input_value('#ice-select') not in share
+    page.get_by_role('button',name='Next day',exact=True).click()
+    assert '93 of 118 open' in page.inner_text('#ice-score-a')
+    page.locator('#ice-days summary').click()
+    assert '7025251' in page.inner_text('#ice-method')
+    assert page.locator('#ice-city').get_attribute('href').endswith('l29-patinoire.csv')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    expected=page.input_value('#ice-rink')
+    page.locator('#ice-second').click()
+    page.wait_for_selector('#work')
+    assert page.input_value('#first')==expected and not page.input_value('#second')
+    assert '2024-02-20' in page.inner_text('#date')
+    page.goto(url+'?ice=unknown#ice-days')
+    page.wait_for_selector('#ice-warning')
+    assert '108 of 148 open' in page.inner_text('#ice-score-a')
+
+
 def main():
     with ThreadingHTTPServer(
         ("127.0.0.1", 0), partial(Quiet, directory=root / "dist")
@@ -104,6 +144,7 @@ def main():
             assert download.value.suggested_filename == "rideau.csv"
             exercise(page)
             check_guides(page, width)
+            check_ice(page, f"http://127.0.0.1:{server.server_port}/", width)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert not errors and not foreign, (errors, foreign)
             page.close()

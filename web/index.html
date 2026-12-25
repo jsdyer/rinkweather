@@ -11,6 +11,7 @@
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./common.css" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./ice-days.css" />
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
@@ -47,6 +48,56 @@
             >city’s current conditions</a
           >. Historical reports cannot establish whether ice is safe.
         </p>
+        <button id="ice-invite" type="button" hidden>Same airport high. Did the same rinks open? Compare two dates →</button>
+        <section id="ice-days" hidden aria-labelledby="ice-question">
+          <div class="id-banner">
+            <div class="kicker">Montréal · Trudeau airport’s daily high</div>
+            <h2 id="ice-question" tabindex="-1"></h2>
+            <p id="ice-context"></p>
+          </div>
+          <div class="id-controls">
+            <div id="ice-examples"></div>
+            <label><span class="id-sr">Date pairs with matching airport highs</span><select id="ice-select"></select></label>
+            <button id="ice-next" type="button">Next pair →</button>
+          </div>
+          <p id="ice-warning" hidden>The requested selection is unavailable. Showing an archived match.</p>
+          <div class="id-boards">
+            <div>
+              <div class="id-caption"><strong id="ice-date-a"></strong><span id="ice-score-a"></span></div>
+              <div class="id-grid" id="ice-grid-a"></div>
+            </div>
+            <div>
+              <div class="id-caption"><strong id="ice-date-b"></strong><span id="ice-score-b"></span></div>
+              <div class="id-grid" id="ice-grid-b"></div>
+            </div>
+          </div>
+          <div class="id-legend">
+            <span><i class="id-open"></i> Open</span><span><i class="id-closed"></i> Closed</span>
+            <span>Same rink in the same spot on both dates.</span>
+          </div>
+          <div class="id-foot">
+            <p id="ice-answer" aria-live="polite"></p>
+            <div class="id-inspect">
+              <button id="ice-change" type="button" aria-pressed="false">Only changes</button>
+              <label><span class="id-sr">Inspect a matched rink</span><select id="ice-rink"></select></label>
+              <a id="ice-share">Link to this view</a>
+            </div>
+            <div id="ice-check" aria-live="polite">
+              <strong id="ice-place"></strong>
+              <a id="ice-first"></a><a id="ice-second"></a>
+            </div>
+            <details>
+              <summary>Check the records and see who counts</summary>
+              <p id="ice-coverage"></p>
+              <p>Tap a mark or choose a rink. Follow either date below the picker to see its calendar. The same name and borough identify a rink in the city records. Renamed rinks may drop out of a comparison.</p>
+              <p>In this comparison we need a clear open or closed report on both dates. We exclude mixed, blank-only and missing dates. A blank alongside a single clear status keeps that status. The full season reader below counts mixed days as having an open report.</p>
+              <p id="ice-method"></p>
+              <p>Airport air temperature and local ice conditions can differ. The reports may have come in at different hours. They cannot explain a closure, establish ice safety or tell us whether a rink is open today.</p>
+              <p>Adapted from <a id="ice-city">Ville de Montréal’s rink CSV</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Look for the exact ARRONDISSEMENT and PATINOIRE, then the DATE_TRS date and OUVERT (1 open, 0 closed).</p>
+              <p>Read MAX_TEMPERATURE for each LOCAL_DATE in the <a id="ice-federal">Environment and Climate Change Canada daily observations</a> under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>
+            </details>
+          </div>
+        </section>
         <div class="panel">
           <div class="controls">
             <label class="wide"

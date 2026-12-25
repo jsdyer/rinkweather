@@ -3,8 +3,16 @@
 Explore Montréal outdoor skating records, one day at a time. Compare rinks and winters, then see how reported openings lined up with the weather.
 
 <!-- coolcode:guide -->
-Choose two Montréal rinks and a winter. Move across the daily squares to compare reports, or drag the temperature cutoff to see how often each rink reported opening on warmer days. In the Parc La Fontaine guide, open December 27, 2024 to see the large hockey rink’s open report alongside a blank pond entry. The pond’s first open report that winter came 17 days later.
+The high at Montréal-Trudeau was −7.6°C on February 21 in both 2015 and 2025. Among 148 matched rink labels, 108 reported open on the first date and all 148 on the second. Try Only changes and follow a rink into its winter calendar. Then compare two March dates just three days apart.
 <!-- /coolcode:guide -->
+
+## Matching airport highs
+
+[February 21, ten years apart](https://coolcode.ca/rinkweather/?ice=2015-02-21.2025-02-21#ice-days) and [March 7 and 10, 2023](https://coolcode.ca/rinkweather/?ice=2023-03-07.2023-03-10#ice-days) compare the same rink labels on both dates. Each mark occupies the same position in both panels. Choose a mark or use the picker. Follow the selected rink’s date to its day reader or use **Link to this view** to share the pair, rink and filter. The city’s labels can change, and a pair may cover only part of Montréal.
+
+We group December through March daily highs (MAX_TEMPERATURE, °C) for station 7025251 by their exact recorded value between winters 2013–14 and 2024–25. For each pair we match ARRONDISSEMENT and PATINOIRE on both DATE_TRS dates. We require one clear status, OUVERT 1 or 0, on each day. An additional blank does not cancel an explicit status. Mixed, blank-only and missing days are excluded from this particular comparison. The season reader counts mixed dates as having an open report. The filter **Only changes** reduces both numerators and denominators to rinks with opposite clear reports.
+
+For February 21 there were 155 unambiguous rink labels in 2015 and 191 in 2025. The intersection has 148. Of those, 108 reported open twice and 40 moved from closed to open. The airport high describes regional weather. Neither the temperature nor the comparison explains why a rink reported a particular status.
 
 ## Montréal skating guides
 
@@ -28,6 +36,8 @@ The [latest snapshot status](https://coolcode.ca/rinkweather/data/rideau-status.
 We filter French facility names for skating, excluding other winter activities. Names can change and the filter may miss unusual names. Exact borough and rink labels define a series. Read November through April in local reporting dates. In each string O and C record explicit open and closed reports, M records both, U only blanks, and a dot means no row. Lowercase also has a blank. Mixed days count once as open. Missing and closed dates break a run. Report frequency and city coverage vary. Partial flags mark the outer edges of the export. Even interior winters can have gaps. Airport observations are [minimum, mean, maximum, station ID] or null, in calendar order. Only a known status and a measured high enter either temperature denominator. No interpolation. These records cannot establish ice safety or predict an opening.
 
 ## Expand or customize
+
+For matching days edit `iceDays` in `web/data/settings.json`. Review the station and first and last November years against the imported archive. Change `minimum` to set the minimum number of common rink labels. To add a preset use a date pair from the selector, for example `{"id":"2014-03-01.2015-03-01","label":"March 1"}`. Keep the earlier date first. The first preset is the opening example if the records are available. The selector is generated from all eligible days and orders its groups by the number of status changes within each group. If a requested pair is unavailable the tool flags the fallback. Check the worked examples against the municipal CSV and daily observations, update the tests when extending the window and follow the build and publish steps below.
 
 The offline build uses the same manifest and calendar for the guides and the interactive tool. The guides cover the five winters from 2020–21 to 2024–25, except Esplanade Tranquille, where we start in 2022–23 after the first winter with just one open report. These are dated comparisons. The monthly refresh can update records and the check date within the window. The partial 2025–26 season stays in the day reader.
 

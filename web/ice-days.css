@@ -1,0 +1,70 @@
+#ice-invite{display:block;background:#113747;color:#cefcf5;text-align:left;width:100%;margin:0 0 1rem;padding:.75rem 1rem;border-left:.4rem solid #ef8962}
+#ice-days{--sky:#13394f;--puck:#13394f;margin-bottom:1.25rem;border:1px solid #235168;overflow:hidden;border-radius:.9rem;background:#e4f4fc;color:#102e46;font-variant-numeric:tabular-nums;line-height:1.35}
+#ice-days *{min-width:0}
+#ice-days .id-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.id-banner{padding:1.2rem 39% 1.2rem 1.25rem;background:#12394f url(ice-park.svg) no-repeat right bottom/38% auto;color:white}
+#ice-days .kicker{color:#a6eedd}
+#ice-days h2{font:500 clamp(1.75rem,3.1vw,2.45rem)/1.09 Georgia,serif;margin:.5rem 0;text-wrap:balance;color:#fff9e9}
+#ice-days p{margin:0}
+#ice-days .id-banner p{font-size:.94rem}
+.id-controls,.id-inspect,#ice-examples,.id-caption,.id-legend,#ice-check{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.id-controls{padding:.9rem 1.25rem;background:#d4e8f3;border-bottom:1px solid #97b4c5}
+#ice-days button{background:var(--sky);color:white;border:1px solid #316879;font-size:.88rem;white-space:nowrap}
+#ice-days button[aria-pressed=true]{background:#ffd07b;color:#162939;border-color:#8e6223}
+#ice-days button:hover:not(:disabled){text-decoration:underline}
+#ice-days select{background:#fcffff;border-color:#7b96a6;width:100%;font-weight:550;text-overflow:ellipsis;font-size:.93rem}
+#ice-days label{flex:1 1 15rem}
+#ice-days :focus-visible{outline:3px solid #ee743a;outline-offset:2px;box-shadow:0 0 0 2px white}
+.id-boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#12394f;color:white}
+.id-boards>div{padding:1.08rem 1.25rem .85rem}
+.id-boards>div+div{border-left:1px dashed #72a6bf}
+.id-caption{justify-content:space-between;font-weight:750;gap:.2rem .6rem;margin-bottom:.78rem}
+.id-caption strong{font-size:1.1rem}
+.id-caption span{color:#ffda85;font-weight:730;font-size:1.19rem}
+.id-grid{display:grid;gap:clamp(3px,.4vw,6px);grid-template-columns:repeat(20,minmax(0,1fr))}
+.id-grid span,.id-legend i{height:clamp(9px,1.08vw,15px);border-radius:2px;display:block;cursor:pointer}
+.id-open{background:#86e7cc}
+.id-closed{background:#ee936f;position:relative}
+.id-closed::before{position:absolute;content:'';height:2px;background:#62261a;left:22%;right:22%;top:45%}
+.id-grid .id-selected{outline:2px solid #fff4c9;outline-offset:1px;z-index:1;border:1px solid #062239}
+.id-grid span:hover{outline:2px solid #fff;outline-offset:1px}
+.id-legend{background:#12394f;padding:.4rem 1.25rem 1rem;gap:.48rem 1.25rem;font-size:.86rem;color:#dcedf6}
+.id-legend span{display:flex;align-items:center;gap:.4rem}
+.id-legend i{width:1rem;height:.68rem;cursor:default}
+.id-foot{padding:1rem 1.25rem 0}
+#ice-answer{font-size:1.15rem;font-weight:730}
+.id-inspect{margin:.78rem 0 .68rem}
+#ice-share,#ice-check a{font-weight:650;font-size:.89rem}
+#ice-check{font-size:.87rem;gap:.38rem .8rem}
+#ice-check strong{flex:1 1 13rem}
+#ice-days details{margin-top:1rem;border-top:1px solid #96b5cb}
+#ice-days summary{padding:.85rem 0;font-weight:700;cursor:pointer}
+#ice-days details p{max-width:88ch;font-size:.94rem;margin:.2rem 0 1rem}
+#ice-warning{padding:.5rem 1rem;background:#fff0d3}
+@media(max-width:980px){.id-banner{padding-right:39%}.id-caption strong,.id-caption span{font-size:1rem}#ice-days button{font-size:.79rem;padding-inline:.52rem}}
+@media(max-width:779px){
+ .id-banner{padding:.85rem 1rem .7rem;background-size:48% auto}
+ #ice-days .id-banner p{padding-right:40%}
+ #ice-days .kicker{font-size:.7rem}
+ #ice-days h2{font-size:1.58rem;margin:.3rem 0}
+ #ice-days .id-banner p{font-size:.86rem}
+ .id-controls,.id-boards>div,.id-foot{padding:.75rem .9rem}
+ .id-controls label{flex-basis:45%!important}
+ #ice-examples{flex-basis:100%;gap:.35rem}
+ #ice-examples button{flex:1}
+ #ice-days select{font-size:1rem}
+ .id-boards{grid-template-columns:1fr}
+ .id-boards>div+div{border-top:1px dashed #72a6bf;border-left:none}
+ .id-caption{margin-bottom:.48rem}
+ .id-grid{gap:3px}
+ .id-grid span{height:9px}
+ .id-legend{padding:.25rem .9rem .75rem;font-size:.79rem;gap:.35rem 1rem}
+ #ice-answer{font-size:1rem}
+ #ice-days .id-inspect label{order:-1;flex-basis:100%}
+ #ice-check strong{flex-basis:100%}
+ #ice-days details{margin-top:.7rem}
+ #ice-days summary{padding:.7rem 0 0}
+}
+@media(min-width:480px) and (max-width:779px){.id-banner{padding-right:39%;background-size:39% auto}#ice-days .id-banner p{padding-right:0}}
+@media(max-width:389px){#ice-days button{font-size:.74rem;padding-inline:.32rem}#ice-days .id-caption>*{font-size:.86rem}.id-grid span{height:8px}.id-grid{gap:3px}.id-controls,.id-boards>div,.id-foot{padding:.68rem}}
+@media print{#ice-invite,.id-controls,.id-inspect,.id-banner,.id-grid{print-color-adjust:exact}#ice-days{break-inside:avoid}}
